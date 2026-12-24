@@ -1,7 +1,7 @@
 # StudyBuddyAI
 
 **AWS Lambda · Cognito · DynamoDB · Pinecone · JavaScript**  
-[Try the student and lecturer demo](https://mevaserzehoray.com/studybuddy/index.html?lang=en) · [Student chat](pages-chat.html) · [Lecturer dashboard](pages-teacher.html)
+[Try the student and lecturer demo](https://mevaserzehoray.com/studybuddy/index.html?lang=en) · [Student chat](frontend/pages-chat.html) · [Lecturer dashboard](frontend/pages-teacher.html)
 
 A student gets stuck on a lecture topic late at night. The lecturer could address it in the next class, but only if they know where students are struggling. Our team built StudyBuddyAI to connect those two parts of a course.
 
@@ -35,4 +35,17 @@ The demo recreates the workflow with sample data. The original AWS deployment ha
 
 ## Read the code
 
-Start with the [profile](users-profile.html), [chat](pages-chat.html) and [dashboard](pages-teacher.html). Follow the ingestion path through [document loading](load_documents.py) and the [indexing scripts](extras%20for%20run%20local%20in%20dev/). The [original Lambda exports](extras%20for%20run%20local%20in%20dev/downloaded_lambdas/) include deployment archives and the [topic classification function](extras%20for%20run%20local%20in%20dev/downloaded_lambdas/classify_topic/lambda_function.py).
+| Follow a request | Source |
+| --- | --- |
+| Set up a student profile | [Profile](frontend/users-profile.html) · [Profile validation](backend/lambdas/CheckMissingField/lambda_function.py) |
+| Index course files | [Document loader](ingestion/load_documents.py) · [Pinecone ingestion](ingestion/uploadtopineconeFixed.py) |
+| Ask a question | [Student chat](frontend/pages-chat.html) · [Chat handler](backend/lambdas/GPTlambda/lambda_function.py) |
+| Review learning patterns | [Topic classification](backend/lambdas/classify_topic/lambda_function.py) · [Lecturer report](backend/lambdas/generateLecturerReport/lambda_function.py) · [Dashboard](frontend/pages-teacher.html) |
+
+[All 13 Lambda source files](backend/lambdas/) are extracted from the original deployment archives. These include experiments and helper functions. The repository preserves the original names for comparison. Bundled third-party dependencies are excluded.
+
+## Local inspection
+
+From the repository root, run `python -m unittest discover -s tests -v` to check the source layout without AWS credentials or provider calls. For the complete interaction, use the portfolio demo above.
+
+The [export utility](tools/zip_all_lambdas.py) is retained for historical context. It requires an AWS account and is unrelated to local verification. The original deployment bundles remain available in [the earlier revision](https://github.com/mevaser/studybuddy-ai-learning-assistant/tree/ced11924cd4607e5ed69a248d1b2681a401eb899/extras%20for%20run%20local%20in%20dev/downloaded_lambdas).
