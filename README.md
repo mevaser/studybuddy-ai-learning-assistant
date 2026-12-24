@@ -1,4 +1,4 @@
-# StudyBuddyAI
+# [![StudyBuddyAI — open the interactive demo](.github/cover.png)](https://mevaserzehoray.com/studybuddy/index.html?lang=en)
 
 **AWS Lambda · Cognito · DynamoDB · Pinecone · JavaScript**  
 [Try the student and lecturer demo](https://mevaserzehoray.com/studybuddy/index.html?lang=en) · [Student chat](frontend/pages-chat.html) · [Lecturer dashboard](frontend/pages-teacher.html)
