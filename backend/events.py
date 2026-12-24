@@ -33,7 +33,7 @@ def consume(records, db, classify):
             row = db.get(f'chat:{course}:{uid}',mid)
             if not row or 'topic' in row:
                 continue
-            topic = classify(row['question'])
+            topic = classify(row['question'],course)
             if topic not in ('dns', 'tcp', 'oop', 'loops', 'unknown'):
                 raise ValueError
             db.classified(course,uid,mid,topic)

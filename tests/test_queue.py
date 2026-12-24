@@ -27,7 +27,7 @@ class QueueTests(unittest.TestCase):
         self.assertEqual(relay([record(1)], send)['batchItemFailures'],[{'itemIdentifier':'1'}])
 
     def test_one_bad_record(self):
-        result = consume([self.msg,dict(messageId='bad',body='?')],self.db,lambda text:'dns')
+        result = consume([self.msg,dict(messageId='bad',body='?')],self.db,lambda text,c:'dns')
         self.assertEqual(result['batchItemFailures'],[{'itemIdentifier':'bad'}])
         self.assertEqual(self.db.get('chat:net:a','1')['topic'],'dns')
 
@@ -43,10 +43,10 @@ class QueueTests(unittest.TestCase):
         self.assertNotIn('topic',self.db.get('chat:net:a','1'))
 
     def test_valid_unknown(self):
-        self.assertFalse(consume([self.msg],self.db,lambda q:'unknown')['batchItemFailures'])
+        self.assertFalse(consume([self.msg],self.db,lambda q,c:'unknown')['batchItemFailures'])
 
     def test_invalid_label(self):
-        self.assertTrue(consume([self.msg],self.db,lambda q:'total')['batchItemFailures'])
+        self.assertTrue(consume([self.msg],self.db,lambda q,c:'total')['batchItemFailures'])
 
     def test_old_messages_skip(self):
         self.assertFalse(consume([dict(messageId='x',body='["net","a","old"]')],
