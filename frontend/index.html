@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StudyBuddyAI · Course lab</title><link rel="stylesheet" href="/demo.css">
+<header><b><span>SB</span> StudyBuddyAI</b><button id="lang">עברית</button></header>
+<main>
+<small id="badge"></small>
+<h1 id="title"></h1>
+<p id="hint"></p>
+<nav><select id="course" aria-label="Course"></select><button id="switch"></button><button id="reset"></button></nav>
+<section id="learner">
+<div class="line"><h2 id="student"></h2><select id="interest" aria-label="Interests"></select></div>
+<div id="history" aria-live="polite"></div>
+<div id="suggestions"></div>
+<form><input id="question" required maxlength="2000" autocomplete="off"><button id="send"></button></form>
+</section>
+<section id="staff" hidden>
+<div class="line"><h2 id="teacher"></h2><select id="person" aria-label="Student"></select></div>
+<div id="metrics"></div><h3 id="breakdown"></h3><div id="topics"></div>
+<p id="privacy"></p>
+</section>
+<p role="alert" id="error"></p>
+</main><script src="/demo.js" defer></script></html>

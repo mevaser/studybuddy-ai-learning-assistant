@@ -36,7 +36,7 @@ class Service:
         pk = f'chat:{course}:{actor.sub}'
         if route == 'history':
             fields(data,'course')
-            rows = (v for _,v in self.db.query(pk,'','~'))
+            rows = (v for _,v in self.db.query(pk,'-','~'))
             return sorted((self.public(row) for row in rows if row['expires'] > time.time()),
                           key=lambda row:row['at'])[-30:]
         if route != 'ask':

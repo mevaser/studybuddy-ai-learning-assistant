@@ -57,4 +57,5 @@ class Policy:
                     or changes['interest'] not in ('music', 'sports', 'cooking', 'none')):
                 raise ValueError('Invalid preference')
             self.db.put(pk, 'profile', {'interest': changes['interest']})
-        return self.db.get(pk, 'profile') or {}
+        row = self.db.get(pk, 'profile') or {}
+        return {'interest': row['interest']} if 'interest' in row else {}

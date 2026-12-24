@@ -1,0 +1,15 @@
+*{box-sizing:border-box}body{margin:0;font:17px/1.5 system-ui,Arial;color:#152850;background:radial-gradient(ellipse at 20% 0,#e0ebff,transparent 63%),#f6f7ff;min-height:100vh}
+main,header{width:min(920px,92%);margin:auto}header,nav,.line,form,#suggestions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.line{justify-content:space-between}header{padding:24px 0 42px}header b{font-size:22px}header span{background:#4137b8;color:white;padding:8px;border-radius:13px}
+h1{font-size:clamp(31px,5vw,51px);line-height:1.14;margin:12px 0}small{font-weight:bold;color:#5044b2;letter-spacing:.04em}h2{font-size:21px;margin:0}
+p{color:#41547a}button,input,select{font:inherit;padding:11px 15px;border:1px solid #c6cfe4;background:white;color:#173664;border-radius:14px;max-width:100%}button,select{cursor:pointer}button:hover{border-color:#4840cc}button:disabled{opacity:.6}
+#send,#switch{background:#4034b6;color:white;font-weight:600}#reset{margin-inline-start:auto}
+section{margin:22px 0;background:white;border:1px solid #d8ddf4;border-radius:24px;padding:clamp(15px,4vw,32px);box-shadow:0 15px 50px #1724690d}
+#history{max-height:350px;overflow:auto;padding:12px 0}article{padding:14px 18px;margin:12px 0;border-radius:16px;max-width:92%;background:#f2f4fe;overflow-wrap:anywhere;white-space:pre-wrap}
+article.alone{background:#463cba;color:white;margin-inline-start:auto;width:fit-content}
+article small{display:block;margin-top:10px}input{min-width:0;flex:1}form{margin-top:18px}
+#metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin:25px 0}
+#metrics div{background:#f0f3ff;border-radius:16px;padding:16px;color:#324772}
+strong{display:block;font-size:32px;color:#382fa1}progress{display:block;width:100%;accent-color:#5345c4;margin-bottom:12px}
+#error{color:#9a1b2c}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #1462d9;outline-offset:3px}
+@media(max-width:550px){body{font-size:16px}header{padding:16px 0 26px}#metrics{grid-template-columns:1fr 1fr}#metrics div{padding:10px}nav>*{flex:auto}}

@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class Privacy(unittest.TestCase):
     def test_no_browser_secrets_or_legacy_endpoints(self):
-        for path in (ROOT / 'frontend').rglob('*.js'):
+        for path in (ROOT / 'frontend').rglob('*js'):
             content = path.read_text(encoding='utf8')
             for term in ('clientSecret', 'client_secret', 'execute-api.', 'refresh_token', 'innerHTML'):
                 if term in content:

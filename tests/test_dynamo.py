@@ -44,3 +44,15 @@ class DynamoTests(unittest.TestCase):
         self.db.put('person:a','profile',{'other':'value'})
         self.db.put('person:a','profile',{'interest':'music'})
         self.assertEqual(self.db.get('person:a','profile')['other'],'value')
+
+    def test_history_uses_valid_nonempty_bounds(self):
+        from backend.api import Service
+        from backend.access import Actor
+        from backend.retrieval import answer
+        svc = Service(self.db,answer)
+        svc.call(Actor('a'),'ask',dict(course='net',question='DNS',requestId='q'))
+        self.assertEqual(len(svc.call(Actor('a'),'history',dict(course='net'))),1)
+
+    def test_aggregate_excludes_next_day(self):
+        self.db.put('stats:net','2025-04-03:a',{'total':9})
+        self.assertEqual(report(self.db,teacher,'net','2025-04-02','2025-04-02')['questions'],0)
