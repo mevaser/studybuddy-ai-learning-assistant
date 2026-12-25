@@ -1,5 +1,9 @@
 # [![StudyBuddyAI — open the interactive demo](.github/cover.png)](https://mevaserzehoray.com/studybuddy/index.html?lang=en)
 
+**[Try the demo](https://mevaserzehoray.com/studybuddy/index.html?lang=en) · [Improved code](https://github.com/mevaser/studybuddy-ai-learning-assistant/tree/feature/studybuddy-engineering-v2) · [Test results](https://github.com/mevaser/studybuddy-ai-learning-assistant/actions/runs/51608889547) · [Original version](https://github.com/mevaser/studybuddy-ai-learning-assistant/tree/6e52736da403ff2f69497dfad88b70bf0b4c71fe)**
+
+> **Engineering follow-up** — I rebuilt the request path in a local lab to check course access, protect student conversations and count repeated events once.
+
 **AWS Lambda · Cognito · DynamoDB · Pinecone · JavaScript**  
 [Try the student and lecturer demo](https://mevaserzehoray.com/studybuddy/index.html?lang=en) · [Student chat](frontend/pages-chat.html) · [Lecturer dashboard](frontend/pages-teacher.html)
 
